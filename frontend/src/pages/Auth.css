@@ -75,3 +75,53 @@
 .form-success {
   color: #2e7d32;
 }
+
+/* Password input wrapper */
+.auth-form .password-field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* Password input */
+.auth-form .password-field input {
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 12px 85px 12px 15px;
+  margin: 0;
+}
+
+/* Show and Hide button */
+.auth-form .password-field .password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: auto;
+  height: auto;
+  min-width: 55px;
+
+  margin: 0;
+  padding: 9px 12px;
+
+  background: #f28c1e;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  cursor: pointer;
+  z-index: 2;
+}
+
+.auth-form .password-field .password-toggle:hover {
+  background: #d97706;
+}

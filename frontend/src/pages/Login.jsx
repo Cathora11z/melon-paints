@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import api from "../api";
@@ -8,9 +9,15 @@ function Login() {
   const { saveLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState({ email: "", password: "" });
+
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -26,12 +33,23 @@ function Login() {
 
     setError("");
     setLoading(true);
+
     try {
       const res = await api.post("/auth/login", form);
+
       saveLogin(res.data);
-      navigate(location.state?.from || "/");
+
+      if (res.data.user.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate(location.state?.from || "/dashboard", {
+          replace: true,
+        });
+      }
     } catch (err) {
-      setError(err.response?.data?.message || "Could not log in. Try again.");
+      setError(
+        err.response?.data?.message || "Could not log in. Try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -43,10 +61,33 @@ function Login() {
         <h1>Login</h1>
 
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" value={form.email} onChange={handleChange} />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          value={form.email}
+          onChange={handleChange}
+        />
 
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" value={form.password} onChange={handleChange} />
+
+        <div className="password-field">
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            value={form.password}
+            onChange={handleChange}
+          />
+
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
 
         {error && <p className="form-error">{error}</p>}
 

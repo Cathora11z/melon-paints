@@ -64,3 +64,47 @@
   color: #4da6ea;
   font-weight: bold;
 }
+
+
+.cancel-order-button {
+  margin-top: 18px;
+  padding: 11px 20px;
+  background: #fff;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cancel-order-button:hover {
+  background: #c62828;
+  color: #fff;
+}
+
+.cancel-order-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.order-status.cancelled {
+  background: #fce8e8;
+  color: #c62828;
+}
+
+.cancelled-message {
+  margin-top: 12px;
+  color: #c62828;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-success {
+  color: #16803c;
+  background: #eaf7ee;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}

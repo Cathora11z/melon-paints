@@ -1,0 +1,152 @@
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+  box-sizing: border-box;
+}
+
+.dashboard-content {
+  width: 100%;
+  padding: 45px 6%;
+  box-sizing: border-box;
+}
+
+.dashboard-welcome {
+  background: #0b1a6f;
+  color: #ffffff;
+  padding: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.dashboard-label {
+  color: #f28c1e;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.dashboard-welcome p {
+  line-height: 1.7;
+}
+
+.dashboard-shop-btn {
+  background: #f28c1e;
+  color: white;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-shop-btn:hover {
+  background: #d97706;
+}
+
+.dashboard-account,
+.dashboard-shortcuts {
+  margin-top: 35px;
+}
+
+.dashboard-account h2,
+.dashboard-shortcuts h2 {
+  color: #0b1a6f;
+  margin-bottom: 20px;
+}
+
+.dashboard-account-details {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-account-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-account-details span {
+  color: #777777;
+  font-size: 14px;
+}
+
+.dashboard-account-details strong {
+  color: #0b1a6f;
+  font-size: 16px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #333333;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card-icon {
+  font-size: 32px;
+}
+
+.dashboard-card h3 {
+  color: #0b1a6f;
+  margin: 15px 0 10px;
+}
+
+.dashboard-card p {
+  color: #666666;
+  line-height: 1.6;
+}
+
+.dashboard-card-link {
+  display: inline-block;
+  color: #f28c1e;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 25px 5%;
+  }
+
+  .dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-account-details,
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}

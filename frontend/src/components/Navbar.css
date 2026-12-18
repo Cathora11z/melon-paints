@@ -1,3 +1,4 @@
+
 .navbar {
   position: sticky;
   top: 0;
@@ -75,23 +76,4 @@
   .navbar-links.open {
     display: flex;
   }
-}
-.nav-user {
-  color: #0b1a6f;
-  font-weight: 600;
-}
-
-.nav-logout {
-  background: none;
-  border: 2px solid #0b1a6f;
-  color: #0b1a6f;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.nav-logout:hover {
-  background: #0b1a6f;
-  color: #ffffff;
 }
